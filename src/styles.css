@@ -22,8 +22,13 @@
   --step-head: clamp(2rem, 1.35rem + 2.5vw, 3.6rem);
   --step-display: clamp(2.5rem, 1.7rem + 3.8vw, 5.25rem);
 
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --gutter: clamp(1.25rem, 5.2vw, 5rem);
+}
+
+::selection {
+  background-color: var(--accent);
+  color: var(--accent-ink);
 }
 
 @layer base {
@@ -39,7 +44,27 @@
     font-family: var(--font-body);
     font-size: 16px;
     scroll-behavior: smooth;
+    caret-color: var(--accent);
+    scrollbar-color: var(--accent) var(--bg);
+    scrollbar-width: thin;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1.5px;
   }
 
   body {
@@ -150,7 +175,28 @@
 
 .print-drift {
   animation: slowDrift 24s ease-in-out infinite;
-  will-change: transform;
+}
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--accent);
+  transform-origin: 0% 50%;
+  z-index: 60;
+  pointer-events: none;
+}
+
+[data-reveal] img {
+  transition: clip-path 760ms var(--ease-out), transform 760ms var(--ease-out);
+  clip-path: inset(0 0 0 0);
+}
+
+.reveal-armed [data-reveal]:not([data-visible='true']) img {
+  clip-path: inset(0 0 10% 0);
+  transform: scale(1.04);
 }
 
 [data-reveal] {

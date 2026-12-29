@@ -1,0 +1,18 @@
+{
+  "version": 2,
+  "icons": {
+    "pack": "ios7",
+    "sizes": [18, 20, 24],
+    "color": "currentColor",
+    "items": {
+      "bed": { "id": "561", "commonName": "bed" },
+      "beach": { "id": "3493", "commonName": "beach" },
+      "airplane": { "id": "2320", "commonName": "airplane-mode-on" },
+      "restaurant": { "id": "611", "commonName": "restaurant" },
+      "calendar": { "id": "23", "commonName": "calendar" },
+      "whatsapp": { "id": "16712", "commonName": "whatsapp" },
+      "mail": { "id": "53388", "commonName": "mail" }
+    }
+  },
+  "tokens": { "iconColor": "--ink", "accent": "--accent" }
+}

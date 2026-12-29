@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowUpRight, Check, ChevronDown, Mail, Menu, MessageCircle, X } from 'lucide-react';
+import { Check, ChevronDown, Menu, X } from 'lucide-react';
 import FadeContent from './components/FadeContent/FadeContent';
+import { Icons8Icon } from './components/Icons8Icon';
 import { CAFE_HIGHLIGHTS, EXCURSIONS, FAQS, PROPERTY, ROOMS } from './data/dhonveli';
 
 type Season = 'low' | 'peak';
@@ -14,6 +15,7 @@ export default function App() {
   const [roomsCount, setRoomsCount] = useState<number>(1);
   const [transfer, setTransfer] = useState<TransferMode>('speedboat');
   const [selectedExcursions, setSelectedExcursions] = useState<string[]>(['whale-shark']);
+  const [scrollProgress, setScrollProgress] = useState<number>(0);
 
   useEffect(() => {
     document.documentElement.classList.add('reveal-armed');
@@ -21,6 +23,8 @@ export default function App() {
 
     const revealInView = () => {
       const vh = window.innerHeight || 900;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+      setScrollProgress(Math.min(1, Math.max(0, window.scrollY / maxScroll)));
       nodes.forEach((node) => {
         if (node.getBoundingClientRect().top < vh * 0.96) {
           node.setAttribute('data-visible', 'true');
@@ -102,6 +106,11 @@ export default function App() {
 
   return (
     <div className="min-h-[100svh] bg-[var(--bg)] text-[var(--ink)]">
+      <div
+        aria-hidden="true"
+        className="scroll-progress"
+        style={{ transform: `scaleX(${scrollProgress})` }}
+      />
       {/* Quiet editorial navigation */}
       <header className="page-frame sticky top-0 z-40 bg-[var(--bg)]">
         <div className="flex h-20 items-center justify-between gap-6">
@@ -129,8 +138,8 @@ export default function App() {
 
           <div className="hidden md:block">
             <a href="#stay" className="btn-primary min-h-[44px] px-5">
+              <Icons8Icon name="calendar" color="ffffff" size={18} />
               Book Direct
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
 
@@ -199,17 +208,18 @@ export default function App() {
                 shark safaris.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <a href="#stay" className="btn-primary">
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+                <a href="#stay" className="btn-primary w-full sm:w-auto">
+                  <Icons8Icon name="bed" color="ffffff" size={18} />
                   Estimate Direct Stay
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <a
                   href={whatsappHref}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex min-h-[50px] items-center bg-[var(--surface)] px-5 text-base text-[var(--ink)]"
+                  className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 bg-[var(--surface)] px-5 text-base text-[var(--ink)] sm:w-auto"
                 >
+                  <Icons8Icon name="whatsapp" color="1f5c49" size={18} />
                   WhatsApp Mueed
                 </a>
               </div>
@@ -540,10 +550,11 @@ export default function App() {
                     </button>
                     <button
                       type="button"
-                      className="btn-option"
+                      className="btn-option inline-flex items-center gap-2"
                       data-active={transfer === 'flight'}
                       onClick={() => setTransfer('flight')}
                     >
+                      <Icons8Icon name="airplane" color={transfer === 'flight' ? 'ffffff' : '1f5c49'} size={16} />
                       20 min Flight (VAM) + Boat
                     </button>
                   </div>
@@ -554,7 +565,8 @@ export default function App() {
             {/* Right: Optional excursions + live direct estimate summary */}
             <div className="lg:col-span-7">
               <div className="bg-[var(--bg)] p-7 md:p-10" aria-live="polite">
-                <p className="m-0 text-sm font-medium text-[var(--ink)]">
+                <p className="m-0 inline-flex items-center gap-2 text-sm font-medium text-[var(--ink)]">
+                  <Icons8Icon name="beach" color="1f5c49" size={16} />
                   Add South Ari excursions (optional)
                 </p>
 
@@ -601,7 +613,8 @@ export default function App() {
 
                 <div className="mt-8 space-y-2 bg-[var(--paper)] p-6">
                   <div className="flex justify-between text-base">
-                    <span className="text-[var(--muted)]">
+                    <span className="inline-flex items-center gap-2 text-[var(--muted)]">
+                      <Icons8Icon name="restaurant" color="1f5c49" size={16} />
                       {roomsCount}× {activeRoom.name} ({nights} nights · breakfast included)
                     </span>
                     <span className="tabular-nums font-medium text-[var(--ink)]">
@@ -622,7 +635,7 @@ export default function App() {
                         Direct Stay Estimate
                       </span>
                       <span className="tabular-nums block text-sm text-[var(--accent)]">
-                        Save ~${estimate.otaSavings} vs typical OTA commissions
+                        Save approx. ${estimate.otaSavings} vs typical OTA commissions
                       </span>
                     </div>
                     <span className="tabular-nums text-2xl font-medium text-[var(--ink)]">
@@ -633,14 +646,14 @@ export default function App() {
 
                 <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <a href={whatsappHref} target="_blank" rel="noreferrer" className="btn-primary w-full">
-                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                    <Icons8Icon name="whatsapp" color="ffffff" size={18} />
                     Send Stay on WhatsApp
                   </a>
                   <a
                     href={mailtoHref}
                     className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 bg-[var(--dark)] px-5 text-base font-medium text-[var(--dark-ink)] active:scale-95"
                   >
-                    <Mail className="h-4 w-4" aria-hidden="true" />
+                    <Icons8Icon name="mail" color="f4f6f5" size={18} />
                     Email Mueed Directly
                   </a>
                 </div>
@@ -890,20 +903,26 @@ export default function App() {
 
           <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
             <a href={whatsappHref} target="_blank" rel="noreferrer" className="btn-primary">
+              <Icons8Icon name="whatsapp" color="ffffff" size={18} />
               WhatsApp {PROPERTY.phoneDisplay}
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
             <a
               href={mailtoHref}
-              className="inline-flex min-h-[50px] items-center bg-[var(--dark-surface)] px-5 text-base text-[var(--dark-ink)]"
+              className="inline-flex min-h-[50px] items-center gap-2 bg-[var(--dark-surface)] px-5 text-base text-[var(--dark-ink)]"
             >
+              <Icons8Icon name="mail" color="f4f6f5" size={18} />
               {PROPERTY.email}
             </a>
           </div>
         </div>
 
         <div className="mt-14 flex flex-wrap items-center justify-between gap-4 text-sm text-[var(--dark-muted)]">
-          <span>© 2026 Dhigurah Dhonveli Boutique · South Ari Atoll, Maldives</span>
+          <span>
+            © 2026 Dhigurah Dhonveli Boutique · South Ari Atoll ·{' '}
+            <a href="https://icons8.com" target="_blank" rel="noreferrer" className="underline hover:text-white">
+              Icons by Icons8
+            </a>
+          </span>
           <div className="flex gap-6 text-[var(--dark-ink)]">
             <a href={PROPERTY.instagram} target="_blank" rel="noreferrer">
               @dhigurahdhonveliboutique
