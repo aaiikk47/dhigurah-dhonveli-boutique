@@ -111,174 +111,189 @@ export default function App() {
         className="scroll-progress"
         style={{ transform: `scaleX(${scrollProgress})` }}
       />
-      {/* Quiet editorial navigation */}
-      <header className="page-frame sticky top-0 z-40 bg-[var(--bg)]">
-        <div className="flex h-20 items-center justify-between gap-6">
-          <a href="#top" className="display-face text-xl text-[var(--ink)] md:text-2xl">
-            {PROPERTY.shortName}
-          </a>
 
-          <nav aria-label="Primary navigation" className="hidden items-center gap-8 md:flex">
-            <a href="#rooms" className="text-base text-[var(--muted)] hover:text-[var(--ink)]">
-              Rooms
-            </a>
-            <a href="#stay" className="text-base text-[var(--muted)] hover:text-[var(--ink)]">
-              Direct Stay
-            </a>
-            <a href="#cafe" className="text-base text-[var(--muted)] hover:text-[var(--ink)]">
-              #dhonvelicafe
-            </a>
-            <a href="#ocean" className="text-base text-[var(--muted)] hover:text-[var(--ink)]">
-              Whale Sharks
-            </a>
-            <a href="#faq" className="text-base text-[var(--muted)] hover:text-[var(--ink)]">
-              Arrival
-            </a>
-          </nav>
+      {/* FULL-BLEED TWILIGHT SANCTUARY HERO (100svh Desktop & Mobile) */}
+      <section
+        id="top"
+        aria-label="Dhigurah Dhonveli Boutique hero"
+        className="relative min-h-[100svh] w-full overflow-hidden bg-[var(--dark)] text-[var(--dark-ink)]"
+      >
+        <img
+          src="/images/guesthouse-entrance-dusk-16966a.jpg"
+          alt="Dhigurah Dhonveli Boutique illuminated white courtyard walls, wooden signboard, and coconut palm at dusk"
+          width={1600}
+          height={1068}
+          className="print-drift absolute inset-0 h-full w-full object-cover object-center"
+        />
+        <div aria-hidden="true" className="dhonveli-hero-scrim pointer-events-none absolute inset-0" />
 
-          <div className="hidden md:block">
-            <a href="#stay" className="btn-primary min-h-[44px] px-5">
-              <Icons8Icon name="calendar" color="ffffff" size={18} />
-              Book Direct
+        {/* Overlay editorial navigation */}
+        <header className="page-frame relative z-30">
+          <div className="flex h-20 items-center justify-between gap-4">
+            <a href="#top" className="display-face whitespace-nowrap text-xl text-white md:text-2xl">
+              {PROPERTY.shortName}
             </a>
+
+            <nav aria-label="Primary navigation" className="hidden items-center gap-8 md:flex">
+              <a href="#rooms" className="text-base text-white/90 hover:text-white">
+                Rooms
+              </a>
+              <a href="#stay" className="text-base text-white/90 hover:text-white">
+                Direct Stay
+              </a>
+              <a href="#cafe" className="text-base text-white/90 hover:text-white">
+                #dhonvelicafe
+              </a>
+              <a href="#ocean" className="text-base text-white/90 hover:text-white">
+                Whale Sharks
+              </a>
+              <a href="#faq" className="text-base text-white/90 hover:text-white">
+                Arrival
+              </a>
+            </nav>
+
+            <div className="flex items-center gap-2.5">
+              <div className="hidden md:block">
+                <a
+                  href="#stay"
+                  className="btn-primary min-h-[44px] whitespace-nowrap px-5 text-base"
+                >
+                  <Icons8Icon name="calendar" color="ffffff" size={16} />
+                  Book Direct
+                </a>
+              </div>
+
+              <button
+                type="button"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center bg-[var(--dark-surface)] text-white md:hidden"
+                aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                aria-expanded={menuOpen}
+                onClick={() => setMenuOpen((o) => !o)}
+              >
+                {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              </button>
+            </div>
           </div>
 
-          <button
-            type="button"
-            className="inline-flex h-11 w-11 items-center justify-center bg-[var(--surface)] text-[var(--ink)] md:hidden"
-            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((o) => !o)}
-          >
-            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
-        </div>
-
-        {menuOpen && (
-          <nav
-            aria-label="Mobile navigation"
-            className="flex flex-col gap-4 bg-[var(--paper)] p-6 md:hidden"
-          >
-            {[
-              ['Rooms', '#rooms'],
-              ['Direct Stay', '#stay'],
-              ['#dhonvelicafe', '#cafe'],
-              ['Whale Sharks', '#ocean'],
-              ['Arrival & FAQ', '#faq'],
-            ].map(([label, href]) => (
+          {menuOpen && (
+            <nav
+              aria-label="Mobile navigation"
+              className="flex flex-col gap-4 bg-[var(--dark)] p-6 text-white md:hidden"
+            >
+              {[
+                ['Rooms', '#rooms'],
+                ['Direct Stay', '#stay'],
+                ['#dhonvelicafe', '#cafe'],
+                ['Whale Sharks', '#ocean'],
+                ['Arrival & FAQ', '#faq'],
+              ].map(([label, href]) => (
+                <a
+                  key={href}
+                  href={href}
+                  className="py-1 text-lg text-white"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {label}
+                </a>
+              ))}
               <a
-                key={href}
-                href={href}
-                className="py-1 text-lg text-[var(--ink)]"
+                href={whatsappHref}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-primary mt-2 w-full"
                 onClick={() => setMenuOpen(false)}
               >
-                {label}
+                <Icons8Icon name="whatsapp" color="ffffff" size={18} />
+                WhatsApp {PROPERTY.phoneDisplay}
               </a>
-            ))}
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noreferrer"
-              className="btn-primary mt-2 w-full"
-              onClick={() => setMenuOpen(false)}
-            >
-              WhatsApp {PROPERTY.phoneDisplay}
-            </a>
-          </nav>
-        )}
-      </header>
+            </nav>
+          )}
+        </header>
 
-      <main id="top">
-        {/* HERO — Uneven Photographs gallery composition */}
-        <section className="page-frame pt-6 pb-20 md:pt-12 md:pb-32">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
-            <div className="lg:col-span-6" data-reveal>
-              <h1
-                className="display-face m-0 text-[var(--ink)]"
-                style={{ fontSize: 'var(--step-display)' }}
-              >
-                Dhonveli Boutique
-              </h1>
-              <p
-                className="mt-7 max-w-[38ch] text-[var(--ink)]"
-                style={{ fontSize: 'var(--step-lead)', lineHeight: 1.4 }}
-              >
-                Dhigurah Island, South Ari Atoll. Five intimate garden rooms fifty meters from
-                Bikini Beach with open-air showers, Maldivian breakfasts, and year-round whale
-                shark safaris.
-              </p>
-
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
-                <a href="#stay" className="btn-primary w-full sm:w-auto">
-                  <Icons8Icon name="bed" color="ffffff" size={18} />
-                  Estimate Direct Stay
-                </a>
-                <a
-                  href={whatsappHref}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 bg-[var(--surface)] px-5 text-base text-[var(--ink)] sm:w-auto"
+        {/* Bottom Editorial Composition — Monumental Title + Inset Gallery Plate */}
+        <div className="page-frame relative z-20 flex min-h-[calc(100svh-5rem)] flex-col justify-end pt-16 pb-8 md:pb-12">
+          <FadeContent trigger="mount" duration={0.7}>
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
+              <div className="lg:col-span-7">
+                <h1
+                  className="display-face m-0 text-white"
+                  style={{ fontSize: 'clamp(2.8rem, 6vw, 5.5rem)', lineHeight: 0.98 }}
                 >
-                  <Icons8Icon name="whatsapp" color="1f5c49" size={18} />
-                  WhatsApp Mueed
-                </a>
-              </div>
-
-              <div className="mt-10 grid grid-cols-3 gap-6">
-                <div>
-                  <span className="block text-sm text-[var(--muted)]">Agoda</span>
-                  <span className="tabular-nums mt-1 block text-xl font-medium text-[var(--ink)]">
-                    9.1 / 10
-                  </span>
-                </div>
-                <div>
-                  <span className="block text-sm text-[var(--muted)]">Booking.com</span>
-                  <span className="tabular-nums mt-1 block text-xl font-medium text-[var(--ink)]">
-                    8.9 / 10
-                  </span>
-                </div>
-                <div>
-                  <span className="block text-sm text-[var(--muted)]">Bikini Beach</span>
-                  <span className="tabular-nums mt-1 block text-xl font-medium text-[var(--ink)]">
-                    50 m walk
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <div className="relative lg:col-span-6">
-              <FadeContent trigger="mount" duration={0.75} className="overflow-hidden bg-[var(--surface)]">
-                <img
-                  src="/images/guesthouse-entrance-dusk-16966a.jpg"
-                  alt="Dhigurah Dhonveli Boutique illuminated white courtyard walls, wooden signboard, and coconut palm at dusk"
-                  width={1600}
-                  height={1068}
-                  className="print-drift aspect-[4/3] w-full object-cover"
-                />
-              </FadeContent>
-
-              <div
-                className="mt-4 grid grid-cols-12 items-end gap-4"
-                data-reveal
-                style={{ ['--delay' as string]: '120ms' }}
-              >
-                <div className="col-span-5 overflow-hidden bg-[var(--surface)]">
-                  <img
-                    src="/images/wooden-signboard-e25b58.jpg"
-                    alt="Handcrafted wooden signboard reading Dhigurah Dhonveli Boutique"
-                    width={1600}
-                    height={1200}
-                    className="aspect-[4/3] w-full object-cover"
-                  />
-                </div>
-                <p className="col-span-7 m-0 text-sm text-[var(--muted)]">
-                  Roashanee Goalhi, Dhigurah Island. Personal pier pickup, five private-patio
-                  rooms, and direct excursions led by local hosts Mueed, Muaz, and Rauna.
+                  Dhonveli Boutique
+                </h1>
+                <p
+                  className="mt-5 max-w-[40ch] text-[#eef2ef]"
+                  style={{ fontSize: 'var(--step-lead)', lineHeight: 1.38 }}
+                >
+                  Dhigurah Island, South Ari Atoll. Five quiet garden rooms fifty meters from
+                  Bikini Beach with open-air showers, Maldivian breakfasts, and year-round whale
+                  shark safaris.
                 </p>
+
+                <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+                  <a href="#stay" className="btn-primary w-full sm:w-auto">
+                    <Icons8Icon name="bed" color="ffffff" size={18} />
+                    Estimate Direct Stay
+                  </a>
+                  <a
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 bg-[var(--paper)] px-6 text-base font-medium text-[var(--ink)] sm:w-auto"
+                  >
+                    <Icons8Icon name="whatsapp" color="1f5c49" size={18} />
+                    WhatsApp Mueed
+                  </a>
+                </div>
+              </div>
+
+              {/* Right Inset Editorial Signboard Plate + Direct Proofs */}
+              <div className="lg:col-span-5">
+                <div className="bg-[var(--dark)]/85 p-5 text-[var(--dark-ink)]">
+                  <div className="hidden items-center gap-4 pb-5 sm:flex">
+                    <div className="w-28 shrink-0 overflow-hidden bg-[var(--dark-surface)]">
+                      <img
+                        src="/images/deluxe-double-room-interior-b3ac56.jpg"
+                        alt="Deluxe King bedroom with natural timber headboard and crisp linens at Dhigurah Dhonveli Boutique"
+                        width={1200}
+                        height={1600}
+                        className="aspect-[4/3] w-full object-cover"
+                      />
+                    </div>
+                    <p className="m-0 text-sm leading-relaxed text-[var(--dark-muted)]">
+                      Roashanee Goalhi, Dhigurah Island. Personal pier pickup, five private-patio
+                      rooms, and ocean safaris led by local hosts Mueed, Muaz, and Rauna.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-3 gap-4">
+                    <div>
+                      <span className="block text-sm text-[var(--dark-muted)]">Agoda</span>
+                      <span className="tabular-nums mt-1 block text-lg font-medium text-white sm:text-xl">
+                        9.1 / 10
+                      </span>
+                    </div>
+                    <div>
+                      <span className="block text-sm text-[var(--dark-muted)]">Booking.com</span>
+                      <span className="tabular-nums mt-1 block text-lg font-medium text-white sm:text-xl">
+                        8.9 / 10
+                      </span>
+                    </div>
+                    <div>
+                      <span className="block text-sm text-[var(--dark-muted)]">Bikini Beach</span>
+                      <span className="tabular-nums mt-1 block text-lg font-medium text-white sm:text-xl">
+                        50 m walk
+                      </span>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
-        </section>
+          </FadeContent>
+        </div>
+      </section>
+
+      <main>
 
         {/* SECTION 1 — Intro: Heading captions a panorama */}
         <section className="page-frame bg-[var(--paper)] py-24 md:py-32" aria-labelledby="sanctuary-heading">
